@@ -1,0 +1,567 @@
+<title>Gelsene Yasal Metinler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #fffefc;
+    --surface: #fff6f1;
+    --surface-raised: #ffffff;
+    --border: #f0e0d6;
+    --text: #1a1712;
+    --text-secondary: #766a5f;
+    --text-tertiary: #a49788;
+    --accent: #ff6b4a;
+    --accent-dark: #e5502f;
+    --accent-tint: #ffede8;
+    --focus: #ff6b4a;
+
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --font-ui: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #171310;
+      --surface: #221b16;
+      --surface-raised: #2a221c;
+      --border: #382c23;
+      --text: #f3ece4;
+      --text-secondary: #b7a99a;
+      --text-tertiary: #8c7f70;
+      --accent: #ff8064;
+      --accent-dark: #ff6b4a;
+      --accent-tint: #3a2419;
+      --focus: #ff8064;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #171310;
+    --surface: #221b16;
+    --surface-raised: #2a221c;
+    --border: #382c23;
+    --text: #f3ece4;
+    --text-secondary: #b7a99a;
+    --text-tertiary: #8c7f70;
+    --accent: #ff8064;
+    --accent-dark: #ff6b4a;
+    --accent-tint: #3a2419;
+    --focus: #ff8064;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a { color: var(--accent-dark); }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .shell {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  /* ---------- Sidebar ---------- */
+  .rail {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 2.5rem 1.75rem;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    overflow-y: auto;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--accent);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .brand-mark svg { width: 20px; height: 20px; }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+  }
+  .brand-sub {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  nav.doc-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .nav-label {
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--text-tertiary);
+    margin: 0 0 0.6rem 0.1rem;
+  }
+
+  .doc-tab {
+    font-family: var(--font-ui);
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-align: left;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    padding: 0.65rem 0.75rem;
+    border-radius: 9px;
+    cursor: pointer;
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    line-height: 1.35;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .doc-tab .num {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+  }
+  .doc-tab:hover { background: var(--surface); color: var(--text); }
+  .doc-tab[aria-selected="true"] {
+    background: var(--accent-tint);
+    color: var(--accent-dark);
+  }
+  .doc-tab[aria-selected="true"] .num { color: var(--accent-dark); }
+
+  .rail-footer {
+    margin-top: auto;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    color: var(--text-tertiary);
+    line-height: 1.6;
+  }
+  .rail-footer a { color: var(--text-secondary); text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ---------- Content ---------- */
+  main {
+    padding: 4.5rem 3rem 6rem;
+    min-width: 0;
+  }
+
+  .doc {
+    display: none;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .doc.active { display: block; }
+
+  .doc-eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-dark);
+    margin: 0 0 0.9rem;
+  }
+
+  .doc h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.6rem;
+    text-wrap: balance;
+  }
+
+  .doc-meta {
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    color: var(--text-tertiary);
+    margin: 0 0 2.8rem;
+    padding-bottom: 2.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .doc-intro {
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin: 0 0 2.6rem;
+  }
+
+  section.clause {
+    margin: 0 0 2.4rem;
+  }
+  section.clause:last-of-type { margin-bottom: 0; }
+
+  .clause-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    margin: 0 0 0.85rem;
+  }
+  .clause-head .idx {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    font-variant-numeric: tabular-nums;
+  }
+  .clause-head h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.18rem;
+    margin: 0;
+    letter-spacing: -0.005em;
+  }
+
+  .clause p {
+    font-size: 1.03rem;
+    line-height: 1.75;
+    margin: 0 0 0.9rem;
+    max-width: 65ch;
+  }
+  .clause p:last-child { margin-bottom: 0; }
+
+  .clause ul {
+    margin: 0 0 0.9rem;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .clause ul:last-child { margin-bottom: 0; }
+  .clause li {
+    font-size: 1.03rem;
+    line-height: 1.65;
+    padding-left: 1.3rem;
+    position: relative;
+    max-width: 65ch;
+  }
+  .clause li::before {
+    content: "";
+    position: absolute;
+    left: 0.1rem;
+    top: 0.62em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .acceptance {
+    margin-top: 2.8rem;
+    padding: 1.4rem 1.6rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-family: var(--font-ui);
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  .doc-footer-nav {
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--font-ui);
+  }
+  .doc-footer-nav button {
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 500;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.6rem 1.05rem;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .doc-footer-nav button:hover { border-color: var(--accent); background: var(--surface); }
+  .doc-footer-nav .spacer { flex: 1; }
+
+  /* ---------- Mobile ---------- */
+  .mobile-topbar { display: none; }
+
+  @media (max-width: 860px) {
+    .shell { grid-template-columns: 1fr; }
+    .rail { display: none; }
+
+    .mobile-topbar {
+      display: block;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 1.1rem 1.25rem 0;
+    }
+    .mobile-topbar .brand { margin-bottom: 1rem; }
+    .mobile-tabs {
+      display: flex;
+      gap: 1.4rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .mobile-tabs::-webkit-scrollbar { display: none; }
+    .mobile-tab {
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      font-weight: 500;
+      background: none;
+      border: none;
+      color: var(--text-tertiary);
+      padding: 0 0 0.85rem;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    .mobile-tab[aria-selected="true"] {
+      color: var(--accent-dark);
+      border-bottom-color: var(--accent);
+    }
+
+    main { padding: 2.4rem 1.4rem 4rem; }
+    .doc-meta { margin-bottom: 2.2rem; padding-bottom: 1.6rem; }
+  }
+</style>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 17 L12 6 L20 17" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Gelsene</div>
+        <div class="brand-sub">YASAL METİNLER</div>
+      </div>
+    </div>
+
+    <nav class="doc-nav" aria-label="Belge seçimi">
+      <div class="nav-label">Belgeler</div>
+      <button class="doc-tab" data-target="kvkk" aria-selected="true"><span class="num">01</span> KVKK Aydınlatma Metni</button>
+      <button class="doc-tab" data-target="rıza" aria-selected="false"><span class="num">02</span> Açık Rıza Metni</button>
+      <button class="doc-tab" data-target="kosullar" aria-selected="false"><span class="num">03</span> Kullanım Koşulları</button>
+    </nav>
+
+    <div class="rail-footer">
+      Soruların için uygulama içindeki iletişim kanallarını kullanabilirsin.<br>
+      <a href="https://gelsene.app">gelsene.app</a>
+    </div>
+  </aside>
+
+  <div>
+    <div class="mobile-topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 17 L12 6 L20 17" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name" style="font-size:1.05rem;">Gelsene</div>
+        </div>
+      </div>
+      <div class="mobile-tabs" role="tablist" aria-label="Belge seçimi">
+        <button class="mobile-tab" data-target="kvkk" aria-selected="true">KVKK Aydınlatma</button>
+        <button class="mobile-tab" data-target="rıza" aria-selected="false">Açık Rıza</button>
+        <button class="mobile-tab" data-target="kosullar" aria-selected="false">Kullanım Koşulları</button>
+      </div>
+    </div>
+
+    <main>
+      <!-- KVKK -->
+      <article class="doc active" id="doc-kvkk">
+        <p class="doc-eyebrow">GİZLİLİK &amp; VERİ</p>
+        <h1>KVKK Aydınlatma Metni</h1>
+        <p class="doc-meta">Son güncelleme: 3 Ekim 2026 · Gelsene mobil uygulaması için geçerlidir</p>
+
+        <p class="doc-intro">6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, veri sorumlusu sıfatıyla Gelsene tarafından, aşağıda açıklanan kapsamda kişisel verileriniz işlenmektedir.</p>
+
+        <section class="clause">
+          <div class="clause-head"><span class="idx">1</span><h2>İşlenen Kişisel Veriler</h2></div>
+          <ul>
+            <li><strong>Kimlik ve iletişim bilgileri:</strong> Ad, e-posta adresi</li>
+            <li><strong>Demografik bilgiler:</strong> Cinsiyet, doğum tarihi</li>
+            <li><strong>Konum verisi:</strong> Etkinlik oluşturma/katılma sırasında paylaştığınız anlık konum bilgisi</li>
+            <li><strong>Görsel veriler:</strong> Profil fotoğrafı, etkinlik fotoğrafları</li>
+            <li><strong>İletişim içerikleri:</strong> Uygulama içi sohbet ve mesajlaşma verileri</li>
+            <li><strong>İşlem güvenliği bilgileri:</strong> Cihaz/uygulama kullanım kayıtları, push bildirim token'ı</li>
+            <li><strong>Reklam ölçümü verileri:</strong> Cihazın reklam kimliği (IDFA/GAID), uygulama yükleme ve kullanım olayları (kayıt tamamlama, etkinlik oluşturma/katılma gibi)</li>
+          </ul>
+        </section>
+
+        <section class="clause">
+          <div class="clause-head"><span class="idx">2</span><h2>İşlenme Amaçları</h2></div>
+          <ul>
+            <li>Hesabınızın oluşturulması ve yönetilmesi</li>
+            <li>Yakınınızdaki etkinliklerin gösterilmesi ve etkinlik eşleştirmesi yapılması</li>
+            <li>Kullanıcılar arası iletişim ve etkinlik koordinasyonunun sağlanması</li>
+            <li>Uygulama güvenliğinin sağlanması, kötüye kullanımın (spam, taciz vb.) önlenmesi</li>
+            <li>Yasal yükümlülüklerin yerine getirilmesi</li>
+          </ul>
+        </section>
+
+        <section class="clause">
+          <div class="clause-head"><span class="idx">3</span><h2>Hukuki Sebep</h2></div>
+          <p>Kişisel verileriniz, KVKK m.5/2 kapsamında sözleşmenin kurulması/ifası ve meşru menfaat hukuki sebeplerine dayanılarak; konum verisi gibi açık rıza gerektiren veriler ise ayrıca sunulan Açık Rıza Metni kapsamında alınan açık rızanıza dayanılarak işlenmektedir.</p>
+        </section>
+
+        <section class="clause">
+          <div class="clause-head"><span class="idx">4</span><h2>Aktarım</h2></div>
+          <p>Kişisel verileriniz, hizmetin sunulabilmesi için barındırma/altyapı hizmeti aldığımız yurt dışında yerleşik hizmet sağlayıcılarla (ör. Supabase Inc.) paylaşılabilir.</p>
+          <p>Reklam ölçümü amacıyla, Meta Platforms Ireland Ltd. ve Meta Platforms, Inc. ile cihazınızın reklam kimliği ve uygulama olayları (uygulama yükleme, kayıt tamamlama, etkinlik oluşturma/katılma) paylaşılır. Bu paylaşım iOS'ta yalnızca App Tracking Transparency izni verirseniz, Android'de ise cihaz ayarlarınızdaki reklam kimliği izni açıksa gerçekleşir; bu veriler yurt dışına aktarılır. Reklam kimliği iznini cihaz ayarlarınızdan dilediğiniz zaman kapatabilirsiniz. Meta SDK, Facebook ile giriş için kullanılmaz ve Facebook hesabınıza ait bilgilere erişmez.</p>
+        </section>
+
+        <section class="clause">
+          <div class="clause-head"><span class="idx">5</span><h2>Haklarınız</h2></div>
+          <p>KVKK m.11 uyarınca; verilerinizin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik/yanlış işlenmişse düzeltilmesini isteme, silinmesini/yok edilmesini isteme, itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz.</p>
+          <p>Bu haklarınızı kullanmak için uygulama içindeki iletişim kanallarından bize ulaşabilirsiniz.</p>
+          <p><strong>Hesap silme:</strong> Gelsene uygulamasında Profil → "Hesabı sil" → "Hesabımı sil" adımlarını izleyin. Verileriniz 30 günlük bekleme süresinin ardından kalıcı olarak silinir veya anonimleştirilir. Ayrıntılar için <a href="hesap-silme.html">hesap silme talimatları</a> sayfasına bakın.</p>
+        </section>
+
+        <div class="acceptance">Bu metni okuduğumu ve yukarıdaki hususlar hakkında bilgilendirildiğimi kabul ediyorum.</div>
+
+        <div class="doc-footer-nav">
+          <span class="spacer"></span>
+          <button data-target="rıza">Açık Rıza Metni →</button>
+        </div>
+      </article>
+
+      <!-- RIZA -->
+      <article class="doc" id="doc-rıza">
+        <p class="doc-eyebrow">GİZLİLİK &amp; VERİ</p>
+        <h1>Açık Rıza Metni</h1>
+        <p class="doc-meta">Son güncelleme: 3 Ekim 2026 · Gelsene mobil uygulaması için geçerlidir</p>
+
+        <p class="doc-intro">KVKK Aydınlatma Metni'nde açıklandığı üzere, aşağıdaki veri işleme faaliyetleri açık rızanıza dayanmaktadır. Bu metni onaylayarak aşağıdakileri kabul edersiniz:</p>
+
+        <section class="clause">
+          <ul>
+            <li>Konumunuzun, yakınınızdaki etkinliklerin size gösterilmesi ve etkinlik oluştururken/katılırken konumunuzun diğer katılımcılarla (onaylı katılımcılar ve etkinlik oluşturanla sınırlı olmak üzere) paylaşılması amacıyla işlenmesine,</li>
+            <li>Arkadaşlık isteği, mesaj, etkinlik daveti, katılım talebi gibi bildirimlerin cihazınıza push bildirim yoluyla iletilebilmesi için bildirim/push token verinizin işlenmesine,</li>
+            <li>Profil fotoğrafınız ve etkinlik fotoğraflarınızın, ilgili etkinliğin onaylı katılımcılarıyla paylaşılmak üzere işlenmesine,</li>
+          </ul>
+          <p>açık rızanız olduğunu kabul edersiniz.</p>
+        </section>
+
+        <section class="clause">
+          <div class="clause-head"><h2>Rızanın geri çekilmesi</h2></div>
+          <p>Bu rızanızı istediğiniz zaman, cihaz ayarlarınızdan konum/bildirim izinlerinizi kapatarak veya hesabınızı silerek geri çekebilirsiniz. Rızanızı geri çekmeniz, geri çekmeden önce yapılan işlemlerin hukuka uygunluğunu etkilemez.</p>
+        </section>
+
+        <div class="doc-footer-nav">
+          <button data-target="kvkk">← KVKK Aydınlatma Metni</button>
+          <button data-target="kosullar">Kullanım Koşulları →</button>
+        </div>
+      </article>
+
+      <!-- KOŞULLAR -->
+      <article class="doc" id="doc-kosullar">
+        <p class="doc-eyebrow">Kullanım</p>
+        <h1>Kullanım Koşulları ve Sorumluluk Reddi Beyanı</h1>
+        <p class="doc-meta">Son güncelleme: 3 Ekim 2026 · Gelsene mobil uygulaması için geçerlidir</p>
+
+        <section class="clause">
+          <div class="clause-head"><span class="idx">1</span><h2>Hizmetin Niteliği</h2></div>
+          <p>Gelsene, kullanıcıların ortak ilgi alanlarına yönelik etkinlikler oluşturup bir araya gelebilmesini sağlayan bir platformdur. Gelsene, kullanıcılar arasında gerçekleşen buluşmaların tarafı değildir, bu buluşmaları organize etmez, denetlemez ve garanti etmez.</p>
+        </section>
+
+        <section class="clause">
+          <div class="clause-head"><span class="idx">2</span><h2>Sorumluluk Reddi</h2></div>
+          <ul>
+            <li>Uygulama üzerinden oluşturulan etkinliklere katılım tamamen kullanıcının kendi risk ve sorumluluğundadır.</li>
+            <li>Etkinlik sırasında veya sonrasında yaşanabilecek her türlü maddi/manevi zarar, kaza, anlaşmazlık, hukuka aykırı davranış veya üçüncü kişilerle yaşanan sorunlardan Gelsene ve uygulamayı işleten kişi/kuruluş hiçbir şekilde sorumlu tutulamaz.</li>
+            <li>Kullanıcılar tarafından paylaşılan içeriklerin (profil bilgisi, fotoğraf, mesaj, etkinlik açıklaması vb.) doğruluğundan, hukuka uygunluğundan ve üçüncü kişi haklarını ihlal etmemesinden yalnızca içeriği paylaşan kullanıcı sorumludur.</li>
+            <li>Kullanıcılar, uygulama içi mesajlaşma yoluyla telefon numarası gibi iletişim bilgilerini birbirleriyle paylaşabilir. Bu bilgilerin paylaşılması tamamen kullanıcıların kendi tercihi ve sorumluluğundadır; paylaşılan iletişim bilgilerinin nasıl kullanıldığından, uygulama dışında gerçekleşen iletişimlerden veya bu bilgilerin kötüye kullanılmasından Gelsene hiçbir şekilde sorumlu tutulamaz.</li>
+            <li>Gelsene, kullanıcıların kimliğini doğrulamaz; başka bir kullanıcıyla buluşmadan önce gerekli güvenlik tedbirlerini almak kullanıcının sorumluluğundadır.</li>
+            <li>Uygulamanın kesintisiz, hatasız çalışacağı veya belirli bir amaca uygun olacağı garanti edilmez.</li>
+          </ul>
+        </section>
+
+        <section class="clause">
+          <div class="clause-head"><span class="idx">3</span><h2>Kullanıcı Yükümlülükleri</h2></div>
+          <p>Kullanıcılar; doğru bilgi vermeyi, başka kullanıcılara karşı taciz, tehdit, spam veya hukuka aykırı davranışta bulunmamayı, 18 yaşından büyük olmayı kabul eder. Bu kurallara aykırı davranan kullanıcıların hesabı askıya alınabilir veya kalıcı olarak kapatılabilir.</p>
+        </section>
+
+        <section class="clause">
+          <div class="clause-head"><span class="idx">4</span><h2>Yürürlük</h2></div>
+          <p>Bu koşulları kabul ederek uygulamayı kullanmaya devam edebilirsiniz. Koşulları kabul etmiyorsanız uygulamayı kullanmamalısınız.</p>
+        </section>
+
+        <div class="doc-footer-nav">
+          <button data-target="rıza">← Açık Rıza Metni</button>
+          <span class="spacer"></span>
+        </div>
+      </article>
+    </main>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var tabs = document.querySelectorAll('.doc-tab, .mobile-tab, [data-target]');
+    var docs = document.querySelectorAll('.doc');
+
+    function activate(target) {
+      docs.forEach(function (d) {
+        d.classList.toggle('active', d.id === 'doc-' + target);
+      });
+      document.querySelectorAll('.doc-tab, .mobile-tab').forEach(function (t) {
+        t.setAttribute('aria-selected', t.getAttribute('data-target') === target ? 'true' : 'false');
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        activate(t.getAttribute('data-target'));
+      });
+    });
+  })();
+</script>
